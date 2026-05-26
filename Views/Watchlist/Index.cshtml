@@ -1,0 +1,27 @@
+@model IEnumerable<MovieLibrary.Models.WatchlistItem>
+
+<h1>Moja lista "Do Obejrzenia"</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tytuł</th>
+            <th>Rok</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Film.Title</td>
+                <td>@item.Film.Year</td>
+                <td>
+                    <form asp-action="Remove" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-sm btn-danger">Usuń z Watchlisty</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,44 @@
+@model IEnumerable<MovieLibrary.Models.Film>
+
+<h1>Lista Filmów</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tytuł</th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["YearSort"]">Rok</a>
+            </th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["RatingSort"]">Ocena / 10</a>
+            </th>
+            <th>Watchlista (dla zalogowanych)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var film in Model)
+        {
+            <tr>
+                <td>@film.Title</td>
+                <td>@film.Year</td>
+                <td>@film.Rating</td>
+                <td>
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <form asp-controller="Watchlist" asp-action="Add" method="post">
+                            <input type="hidden" name="filmId" value="@film.Id" />
+                            <button type="submit" class="btn btn-sm btn-primary">Dodaj film do swojej Watchlisty!</button>
+                        </form>
+                    }
+                    @if (User.HasClaim("IsAdmin", "True"))
+                    {
+                        <form asp-action="Delete" method="post" style="display:inline;" onsubmit="return confirm('Czy na pewno chcesz usunąć ten film?');">
+                            <input type="hidden" name="id" value="@film.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger">Usuń z bazy</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
